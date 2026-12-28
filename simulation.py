@@ -3,32 +3,61 @@
 import random
 
 class Hawk:
-    def __init__(self):
-         pass
-        
+    def __init__(self, food):
+         self.food = food
+         
+
+    def __repr__(self):
+        return "Hawk"
 
 class Dove:
-    def __init__(self):
-         pass
-          
+    def __init__(self, food):
+         self.food = food
+
+    def __repr__(self):
+        return "Dove"
 
 def main():
      characters = []
      food_spots = list(range(60))
-     chosen_food_spots = {}
-     for _ in range(5):
-          hawk = Hawk()
+     spots = []
+     for i in range(5):
+          hawk = Hawk(0)
           characters.append(hawk)
-     for _ in range(45):
-          dove = Dove()
+     for i in range(45):
+          dove = Dove(0)
           characters.append(dove)
-     for character in characters:
-          chosen_food_spots[character] = random.choice(food_spots)
 
-     print(chosen_food_spots)
+     for _ in range(60):
+          spot = []
+          spots.append(spot)
+
+     random.shuffle(characters)
+
+     for character in characters:
+          spot = random.choice(spots)
+          spot.append(character)
+
+     for spot in spots:
+          if len(spot) == 1:
+               spot[0].food = 2
+          elif len(spot) >= 2:
+               first = spot[0]
+               second = spot[1]
+               if isinstance(first, Dove) and isinstance(second, Dove):
+                    first.food = 1 
+                    second.food = 1
+               elif isinstance(first, Hawk) and isinstance(second, Hawk):
+                    pass
+               elif isinstance(first, Hawk) or isinstance(second, Hawk):
+                    if isinstance(first, Hawk):
+                         first.food = 1.5
+                         second.food = 0.5
+                    elif isinstance(second, Hawk):
+                         first.food = 0.5
+                         second.food = 1.5
           
 
-     
 
 if __name__ == "__main__":
         main()
