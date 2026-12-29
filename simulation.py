@@ -1,6 +1,8 @@
 """creating characters"""
 
 import random
+import matplotlib.pyplot as plt
+
 
 class Hawk:
     def __init__(self, food):
@@ -25,6 +27,10 @@ def main():
      for i in range(45):
           dove = Dove(0)
           characters.append(dove)
+
+     days = []
+     hawks_count = []
+     doves_count = []
 
      for day in range(30):
           spots = []
@@ -81,11 +87,20 @@ def main():
                else:
                     doves += 1
 
-          print(day + 1, hawks, doves)
+          
+          days.append(day + 1)
+          hawks_count.append(hawks)
+          doves_count.append(doves)
+          
+     plt.plot(days, hawks_count, label="Hawks")
+     plt.plot(days, doves_count, label="Doves")
+     plt.xlabel("Day")
+     plt.ylabel("Population")
+     plt.title("Hawk and Dove Population")
+     plt.legend()
+     plt.savefig("population.png")
 
           
-
-
 if __name__ == "__main__":
         main()
 
