@@ -56,7 +56,25 @@ def main():
                     elif isinstance(second, Hawk):
                          first.food = 0.5
                          second.food = 1.5
-          
+     next_characters = []
+     for character in characters:
+          if character.food == 0.5:
+               chance = random.random()
+               if chance >= 0.5:
+                    next_characters.append(type(character)(0))
+          elif character.food == 1:
+               next_characters.append(type(character)(0))
+          elif character.food == 1.5:
+               next_characters.append(type(character)(0))
+               chance = random.random()
+               if chance >= 0.5:
+                    next_characters.append(type(character)(0))
+          elif character.food == 2:
+                    next_characters.append(type(character)(0))
+                    next_characters.append(type(character)(0))
+                    
+
+     print(next_characters)
 
 
 if __name__ == "__main__":
