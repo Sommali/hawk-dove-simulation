@@ -30,9 +30,9 @@ def get_spots():
      for _ in range(60):
           spot = []
           spots.append(spot)
-     return spot, spots
+     return spots
 
-def assign_spots(characters, spots, spot):
+def assign_spots(characters, spots):
      for character in characters:
           spot = random.choice(spots)
           spot.append(character)
@@ -94,8 +94,8 @@ def main():
      doves_count = []
      for day in range(30):
           random.shuffle(characters)
-          spot, spots  = get_spots()
-          assign_spots(characters, spots, spot)
+          spots  = get_spots()
+          assign_spots(characters, spots)
           get_food(spots)
           next_characters = get_next_characters(characters)
           characters = next_characters
